@@ -6,12 +6,12 @@ from pathlib import Path
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-SKILL_ROOT = PROJECT_ROOT / "skills" / "bloomio-intent-knowledge"
+SKILL_ROOT = PROJECT_ROOT / "skills" / "amberkite-retention-marketing"
 SKILL_MD = SKILL_ROOT / "SKILL.md"
 SIGNAL_CONTRACT = SKILL_ROOT / "references" / "signal-contract.md"
 PLAYBOOKS = SKILL_ROOT / "references" / "activation-playbooks.md"
 CLAUDE_ZIP = (
-    PROJECT_ROOT / "dist" / "bloomio-intent-knowledge-for-claude.zip"
+    PROJECT_ROOT / "dist" / "amberkite-retention-marketing-claude-v0.1.1.zip"
 )
 
 
@@ -33,13 +33,13 @@ class SkillContractTests(unittest.TestCase):
             path.name for path in (PROJECT_ROOT / "dist").glob("*.zip")
         )
         self.assertEqual(
-            archives, ["bloomio-intent-knowledge-for-claude.zip"]
+            archives, ["amberkite-retention-marketing-claude-v0.1.1.zip"]
         )
 
     def test_readme_uses_stable_direct_download(self):
         text = read(PROJECT_ROOT / "README.md")
         self.assertIn(
-            "/releases/latest/download/bloomio-intent-knowledge-for-claude.zip",
+            "/releases/latest/download/amberkite-retention-marketing-claude-v0.1.1.zip",
             text,
         )
         self.assertNotIn("from the latest GitHub release", text)
@@ -139,13 +139,16 @@ class SkillContractTests(unittest.TestCase):
         if not CLAUDE_ZIP.exists():
             self.skipTest("Claude release ZIP has not been built")
         with zipfile.ZipFile(CLAUDE_ZIP) as archive:
+            for name in archive.namelist():
+                if not name.endswith("/"):
+                    self.assertEqual(archive.read(name), (PROJECT_ROOT / "skills" / name).read_bytes())
             names = sorted(name for name in archive.namelist() if not name.endswith("/"))
         self.assertEqual(
             names,
             [
-                "bloomio-intent-knowledge/SKILL.md",
-                "bloomio-intent-knowledge/references/activation-playbooks.md",
-                "bloomio-intent-knowledge/references/signal-contract.md",
+                "amberkite-retention-marketing/SKILL.md",
+                "amberkite-retention-marketing/references/activation-playbooks.md",
+                "amberkite-retention-marketing/references/signal-contract.md",
             ],
         )
 

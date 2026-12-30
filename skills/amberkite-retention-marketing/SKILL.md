@@ -1,15 +1,15 @@
 ---
-name: bloomio-intent-knowledge
-description: Canonical Bloomio Browse Intent guidance for lifecycle analyses, campaigns, flows, segments, diagnostics, and experiments. Advisory only; it grants no external access or authority.
+name: amberkite-retention-marketing
+description: Use AmberKite’s browse intent data to analyze audiences and plan more targeted campaigns, flows, copy and creative in Claude. Connect your marketing platform separately.
 metadata:
-  author: Bloomio
-  version: "0.1.0"
+  author: AmberKite
+  version: "0.1.1"
   contract-version: "2"
 ---
 
-# Bloomio Browse Intent Knowledge
+# AmberKite Browse Intent Knowledge
 
-Use this skill as passive semantic context for Bloomio's `BrowseIntent` profile property. It explains what the signal means and how to reason with it. It does not connect to, read from, write to, or operate Klaviyo or any other system.
+Use this skill as passive semantic context for AmberKite's `BrowseIntent` profile property. It explains what the signal means and how to reason with it. It does not connect to, read from, write to, or operate Klaviyo or any other system.
 
 ## Authority boundary
 

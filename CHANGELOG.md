@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Renamed the Claude skill to AmberKite Retention Marketing.
+- Synchronized canonical sources to the exact user-tested v0.1.1 ZIP.
+- Updated installation and validation paths; preserved the v0.1.0 release and historical license.
+
 ## 0.1.0 - 2026-09-10
 
 - Added the canonical public contract for `BrowseIntent` values `High`, `Medium`, `Low`, and `Expired`.
